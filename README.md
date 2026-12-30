@@ -1,5 +1,7 @@
 # 消防設備心智圖
 
+https://materhorn.github.io/fire-equipment-study/
+
 準備消防設備士考試用的單一網頁：心智圖、念書、練習、查表。直接打開 `index.html` 就能用，不需要連線。
 
 - 條文依全國法規資料庫整理，實際規定以主管機關公布的為準。
