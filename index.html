@@ -8,7 +8,8 @@
 /* 深色或淺色:先決定再畫,才不會閃一下。沒選過就跟著電腦、手機的設定 */
 const DKQ=matchMedia("(prefers-color-scheme:dark)"),thGet=()=>{try{return localStorage.getItem("fireMap.theme")||""}catch(e){return ""}},thSet=()=>{document.documentElement.dataset.t=thGet()||(DKQ.matches?"dark":"light")};
 thSet();DKQ.addEventListener("change",thSet);
-if(/^http/.test(location.protocol))document.documentElement.classList.add("web"); /* 雲端版:另外兩份工具只在自己的電腦裡,不給連結 */
+if(/^http/.test(location.protocol))document.documentElement.classList.add("web"); /* 雲端版:檢修基準只在自己的電腦裡,不給連結 */
+const HAZ=/^http/.test(location.protocol)?"https://materhorn.github.io/hazmat-law-study/":"%E5%85%AC%E5%85%B1%E5%8D%B1%E9%9A%AA%E7%89%A9%E5%93%81%E5%BF%83%E6%99%BA%E5%9C%96.html"; /* 公共危險物品心智圖:網站連網站,電腦連檔案 */
 </script>
 <style>
 :root{--c:#435d6a;--b:#edf1f3;--bg:#f4f5f3;--ink:#1d2a31;--dim:#5b6871;--line:#d5dad8;--dark:#143038;--gold:#e0ab45;--ans:#fff0c9;--anst:#7a4a00}
@@ -943,7 +944,7 @@ function examEnd(){
 /* ---------- 考試範圍 ---------- */
 function scope(){
  const pdf=(s,t)=>`https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=${t}&code=115050&c=402&s=${s}&q=1`;
- const S=[["消防法規概要","0808",["設置標準:應設場所、場所分類、危險工作場所","設置標準:滅火器、消防栓、撒水頭等設置規定","消防法、施行細則:檢修申報、防火管理、保安監督人、罰則","消防設備人員法、執業和檢修申報的子法","住宅用火災警報器、防焰物品、訓練時數"],["公共危險物品管理辦法(另一張<a href=\"公共危險物品心智圖.html\" target=\"_blank\" rel=\"noopener\">公共危險物品心智圖</a>)","建築技術規則","檢修基準(<a href=\"../檢修/消防安全設備檢修基準_易讀版.html\" target=\"_blank\" rel=\"noopener\">易讀版</a>)","儲槽要定期檢查的「一定規模」是多大:還沒有找到正式公告"]],["水與化學系統","0810",["消防栓、撒水、水霧、泡沫的數字","CO₂、惰性氣體、鹵化烴、乾粉","連結送水管、蓄水池"],["幫浦性能曲線、加壓送水裝置","放水量、藥劑量的計算題","檢修基準(性能檢查、綜合檢查)","公共危險物品場所(第四編,只收錄緊急電源)"]],["警報與避難系統","0809",["火警分區、探測器、受信總機、廣播、瓦斯、119","標示燈、照明、避難器具、收容人數","排煙、緊急電源插座、無線電"],["探測器數量、避難器具數量的計算題","檢修基準(靈敏度、照度等判定)","第117條附表(特殊場所選探測器)"]]];
+ const S=[["消防法規概要","0808",["設置標準:應設場所、場所分類、危險工作場所","設置標準:滅火器、消防栓、撒水頭等設置規定","消防法、施行細則:檢修申報、防火管理、保安監督人、罰則","消防設備人員法、執業和檢修申報的子法","住宅用火災警報器、防焰物品、訓練時數"],["公共危險物品管理辦法(另一張<a href=\""+HAZ+"\" target=\"_blank\" rel=\"noopener\">公共危險物品心智圖</a>)","建築技術規則","檢修基準(<a href=\"../檢修/消防安全設備檢修基準_易讀版.html\" target=\"_blank\" rel=\"noopener\">易讀版</a>)","儲槽要定期檢查的「一定規模」是多大:還沒有找到正式公告"]],["水與化學系統","0810",["消防栓、撒水、水霧、泡沫的數字","CO₂、惰性氣體、鹵化烴、乾粉","連結送水管、蓄水池"],["幫浦性能曲線、加壓送水裝置","放水量、藥劑量的計算題","檢修基準(性能檢查、綜合檢查)","公共危險物品場所(第四編,只收錄緊急電源)"]],["警報與避難系統","0809",["火警分區、探測器、受信總機、廣播、瓦斯、119","標示燈、照明、避難器具、收容人數","排煙、緊急電源插座、無線電"],["探測器數量、避難器具數量的計算題","檢修基準(靈敏度、照度等判定)","第117條附表(特殊場所選探測器)"]]];
  main.innerHTML=`<div class="page" style="max-width:1100px"><div class="bar"><h2>這套工具幫你準備到哪裡</h2></div><p style="margin:-6px 0 14px">依 115 年消防設備士考題整理。每科申論 2 題 50 分、選擇 40 題 50 分。</p>
  ${S.map(([n,s,a,b])=>`<section class="cmp"><h3>${n}</h3><div class="cov"><div><b style="color:var(--grn)">這裡有</b><ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><b style="color:var(--red)">這裡沒有,要另外念</b><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><p style="margin:10px 0 0"><a href="${pdf(s,"Q")}" target="_blank" rel="noopener">115年官方試題</a> · <a href="${pdf(s,"S")}" target="_blank" rel="noopener">官方答案</a></p></section>`).join("")}
  <section class="cmp"><h3>火災學概要</h3><p style="margin:4px 0 0">這套工具完全沒有收錄,要用課本準備。</p></section>
@@ -1451,7 +1452,7 @@ function smDraw(say,no){
  <p><b>2.</b> 到另一台,打開同一個畫面,貼在這裡:</p><textarea id="si" aria-label="貼上進度碼" placeholder="貼上進度碼"></textarea><div><button id="sg">合併進來</button><button id="sr">選檔案</button></div><input type="file" id="sp" accept=".txt,text/plain" hidden>
  <p id="say" class="say ${no?"no":""}" role="status">${say||""}</p>
  <p>兩台的進度會合併,不會互相蓋掉。寫到一半的模擬考不會帶過去。</p>
- <div class="onpc" style="margin-top:14px;flex-wrap:wrap"><a class="oth" href="%E5%85%AC%E5%85%B1%E5%8D%B1%E9%9A%AA%E7%89%A9%E5%93%81%E5%BF%83%E6%99%BA%E5%9C%96.html" target="_blank">公共危險物品心智圖</a><a class="oth" href="../%E6%AA%A2%E4%BF%AE/%E6%B6%88%E9%98%B2%E5%AE%89%E5%85%A8%E8%A8%AD%E5%82%99%E6%AA%A2%E4%BF%AE%E5%9F%BA%E6%BA%96_%E6%98%93%E8%AE%80%E7%89%88.html" target="_blank">檢修基準易讀版</a></div>`;
+ <div class="more" style="margin-top:14px;flex-wrap:wrap"><a class="oth${HAZ.startsWith("http")?"":" onpc"}" href="${HAZ}" target="_blank">公共危險物品心智圖</a><a class="oth onpc" href="../%E6%AA%A2%E4%BF%AE/%E6%B6%88%E9%98%B2%E5%AE%89%E5%85%A8%E8%A8%AD%E5%82%99%E6%AA%A2%E4%BF%AE%E5%9F%BA%E6%BA%96_%E6%98%93%E8%AE%80%E7%89%88.html" target="_blank">檢修基準易讀版</a></div>`;
  const S=(m,n)=>{$("#say").textContent=m;$("#say").classList.toggle("no",!!n);$("#say").scrollIntoView({block:"nearest"})};
  $("#sm").querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("fireMap.theme",b.dataset.th)}catch(e){}thSet();$("#sm").querySelectorAll("[data-th]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  $("#sx").onchange=e=>{const v=e.target.value;if(!v||+v.slice(0,4)>=2020){store("fireMap.xd",v);if($("#home"))home()}};
